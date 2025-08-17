@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+
+     <SystemIDs>
+        <ID Name="Legacy">P03,P88,PIF,ERP</ID>
+        <ID Name="PIO">PIO</ID>
+       </SystemIDs>
+
+   <!-- Repository settings -->
+   <Repositories>
+       <!-- General repository settings unless defined by system -->
+       <Repository name="Legacy">
+           <SystemIDs>P03,P88,PIF</SystemIDs>
+           <Repos>TC;TF;TI;BC;TI</Repos>
+       </Repository>
+       <!-- PIO-specific repository settings -->
+       <Repository name="PIO">
+           <Repos>BC;BF;BI;BH</Repos>
+       </Repository>
+   </Repositories>
+
+   <!-- Settings: Master and specific overrides -->
+   <Settings>
+
+      <!-- Master settings applied unless specific settings are defined -->
+       <Setting name="Master">
+           <Threshold>200%</Threshold>
+           <N>5000</N>
+           <DelayInDays>180</DelayInDays>
+       </Setting>
+
+       <Setting name="PIO_BH">
+           <N>5000</N>
+           <DelayInDays>1</DelayInDays>
+       </Setting>
+       <Setting name="PIO_BC">
+           <Threshold>200%</Threshold>
+           <N>10000</N>
+           <DelayInDays>1</DelayInDays>
+       </Setting>
+       <Setting name="P03_TC">
+           <N>2000</N>
+           <DelayInDays>10</DelayInDays>
+       </Setting>
+   </Settings>
+</Configuration>
